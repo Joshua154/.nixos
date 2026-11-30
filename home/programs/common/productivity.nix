@@ -5,6 +5,7 @@
     bitwarden-desktop
     bws
     claude-code
+    codex
     gh
     obsidian
     pdfarranger

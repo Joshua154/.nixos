@@ -1,7 +1,11 @@
 {pkgs, ...}: {
   home.packages = with pkgs; [
     celluloid
-    spotify
+    (spotify.overrideAttrs (old: {
+      postFixup = (old.postFixup or "") + ''
+        wrapProgram $out/bin/spotify --add-flags "--ozone-platform=wayland"
+      '';
+    }))
     ffmpeg
   ];
 }

@@ -106,7 +106,7 @@ in {
       input = {
         kb_layout = "us,de";
         follow_mouse = 1;
-        sensitivity = 1.0;
+        sensitivity = 0.0;
         accel_profile = "flat";
         touchpad.natural_scroll = true;
       };
@@ -161,7 +161,8 @@ in {
         vrr = false;
       };
       xwayland.force_zero_scaling = true;
-      cursor.no_hardware_cursors = true;
+      # Software cursors are only needed as an NVIDIA workaround.
+      cursor.no_hardware_cursors = lib.elem "nvidia" host.profiles.hardware;
     };
 
     extraConfig = ''

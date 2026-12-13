@@ -1,6 +1,4 @@
-{hostname, ...}: {
-  networking = {
-    hostName = hostname;
-    networkmanager.enable = true;
-  };
+{pkgs, ...}: {
+  networking.networkmanager.enable = true;
+  environment.systemPackages = [pkgs.networkmanagerapplet];
 }

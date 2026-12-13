@@ -1,8 +1,6 @@
 {pkgs, ...}: {
   home.packages = with pkgs; [
-    direnv
     unzip
-    gnumake42
     fzf
     ripgrep
     jq
@@ -12,6 +10,10 @@
   ];
 
   programs = {
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
     atuin.enable = true;
     feh.enable = true;
     zoxide = {

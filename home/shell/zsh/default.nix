@@ -1,6 +1,7 @@
 {
   hostname,
   pkgs,
+  settings,
   ...
 }: {
   home.file = {
@@ -32,7 +33,9 @@
       c = "clear";
       uniupdate = "git add .; git commit -m update; git push";
       clip = "xclip -selection clipboard";
-      rebuild = "sudo nixos-rebuild switch --flake ~/.nixos#${hostname}";
+      rebuild-check = "nix flake check --no-build --no-write-lock-file ~/.nixos";
+      rebuild-build = "nix build --no-link --print-out-paths --no-write-lock-file ~/.nixos#checks.${settings.system}.${hostname}";
+      rebuild = "nixos-rebuild switch --sudo --flake ~/.nixos#${hostname}";
     };
 
     plugins = [

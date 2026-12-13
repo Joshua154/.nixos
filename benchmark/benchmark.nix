@@ -10,7 +10,6 @@ pkgs.mkShell {
 
     # GPU benchmarks
     glmark2
-    vulkan-tools
 
     # Disk benchmarks
     fio
@@ -26,7 +25,6 @@ pkgs.mkShell {
     echo " - sysbench (CPU)"
     echo " - stress-ng (CPU stress test)"
     echo " - glmark2 (OpenGL GPU test)"
-    echo " - vulkaninfo / vkcube (Vulkan GPU test)"
     echo " - fio (Disk read/write test)"
     echo " - hdparm (Disk speed test)"
     echo " - phoronix-test-suite (General test suite)"

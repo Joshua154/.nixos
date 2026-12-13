@@ -9,6 +9,3 @@ fio --name=readwrite --ioengine=libaio --iodepth=16 --rw=randrw --bs=4k --direct
 echo "== GPU Benchmark =="
 glmark2
 
-echo "== Vulkan Test =="
-vkcube
-

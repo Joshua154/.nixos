@@ -1,15 +1,4 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}: {
-  # OpenGL
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-  };
-
+{pkgs, ...}: {
   # AMD GPU driver
   services.xserver.videoDrivers = ["amdgpu"];
 

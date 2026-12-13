@@ -3,15 +3,10 @@
   pkgs,
   ...
 }: {
-  # OpenGL
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-    extraPackages = with pkgs; [
-      nvidia-vaapi-driver
-      libvdpau-va-gl
-    ];
-  };
+  hardware.graphics.extraPackages = with pkgs; [
+    nvidia-vaapi-driver
+    libvdpau-va-gl
+  ];
 
   # nvidia driver for Xorg and Wayland
   services.xserver.videoDrivers = ["nvidia"];

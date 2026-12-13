@@ -5,17 +5,12 @@
 }: {
   services.thermald.enable = lib.mkDefault true;
 
-  # OpenGL
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-    extraPackages = with pkgs; [
-      intel-media-driver
-      intel-vaapi-driver
-      libva-vdpau-driver
-      libvdpau-va-gl
-    ];
-  };
+  hardware.graphics.extraPackages = with pkgs; [
+    intel-media-driver
+    intel-vaapi-driver
+    libva-vdpau-driver
+    libvdpau-va-gl
+  ];
 
   # Intel GPU driver
   services.xserver.videoDrivers = ["intel"];

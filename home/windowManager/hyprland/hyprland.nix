@@ -7,7 +7,6 @@
   wallpaper,
   ...
 }: let
-  selectedOpenWallpaper = host.openwallpaper.selected;
   hyprlandSessionTargets = [
     "hyprland-session.target"
     "wayland-session@hyprland.desktop.target"
@@ -73,9 +72,7 @@ in {
     Install.WantedBy = hyprlandSessionTargets;
   };
   services.cliphist.enable = true;
-  services.awww = {
-    enable = selectedOpenWallpaper == null;
-  };
+  services.awww.enable = true;
 
   # Seed a writable config once; Waypaper owns subsequent GUI changes.
   home.activation.waypaperConfig = lib.hm.dag.entryAfter ["linkGeneration"] ''
@@ -169,10 +166,12 @@ in {
       -- nwg-displays owns these local files. A fresh install uses auto detection.
       local config_dir = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
       for _, name in ipairs({ "monitors", "workspaces" }) do
-        local file = io.open(config_dir .. "/hypr/" .. name .. ".lua", "r")
+        local path = config_dir .. "/hypr/" .. name .. ".lua"
+        local file = io.open(path, "r")
         if file then
           file:close()
-          require(name)
+          -- A symlinked config can put /nix/store on the Lua search path.
+          dofile(path)
         end
       end
 
@@ -187,7 +186,7 @@ in {
       hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "workspace", style = "slide" })
 
       hl.on("hyprland.start", function()
-        ${lib.optionalString (selectedOpenWallpaper == null) "hl.exec_cmd(${toLua (toString restoreWallpaper)})"}
+        hl.exec_cmd(${toLua (toString restoreWallpaper)})
       end)
 
       ${execBind "SUPER + Return" "ghostty"}

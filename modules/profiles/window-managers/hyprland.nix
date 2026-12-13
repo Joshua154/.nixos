@@ -1,31 +1,21 @@
 {
   pkgs,
-  inputs,
   lib,
   ...
 }: {
   programs.hyprland = {
     enable = true;
     withUWSM = true;
-    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
   };
 
-  # env vars
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
   };
-
-  # Essential Hyprland tools
-  # programs.hyprlock.enable = true;
-
-  # Home Manager scopes the idle service to the Hyprland session.
-  services.hypridle.enable = lib.mkForce false;
 
   environment.systemPackages = with pkgs; [
     pyprland
     hyprpicker
     hyprcursor
-    hyprpaper
     hyprsunset
     hyprpolkitagent
   ];

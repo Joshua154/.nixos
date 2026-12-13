@@ -2,8 +2,6 @@
   imports = [
     ./hyprland.nix
     ./lock.nix
-    ./openwallpaper.nix
-    # ./waybar.nix
     ./caelestia.nix
     ./wayvnc.nix
   ];
@@ -17,13 +15,11 @@
     playerctl
     qalculate-gtk
     waypaper
-    wl-clipboard
     wlogout
     wireplumber
   ];
 
   home.sessionVariables = {
-    NIXOS_OZONE_WL = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
   };
 }

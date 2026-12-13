@@ -2,21 +2,9 @@
   host,
   lib,
   ...
-}: let
-  available = {
-    bspwm = ./bspwm;
-    gnome = ./gnome;
-    hyprland = ./hyprland;
-  };
-  selected = host.profiles.desktops;
-  unknown = builtins.filter (name: !(builtins.hasAttr name available)) selected;
-in {
-  assertions = [
-    {
-      assertion = unknown == [];
-      message = "Unknown Home Manager desktop profile(s): ${lib.concatStringsSep ", " unknown}";
-    }
-  ];
-
-  imports = map (name: available.${name}) selected;
+}: {
+  # Some desktops (e.g. Qtile) are fully configured in the system profile.
+  imports = map (name: ./. + "/${name}") (lib.filter
+    (name: builtins.pathExists (./. + "/${name}/default.nix"))
+    host.profiles.desktops);
 }

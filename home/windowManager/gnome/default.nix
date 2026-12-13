@@ -164,8 +164,8 @@
     };
 
     "org/gnome/desktop/background" = {
-      picture-uri = "file://${wallpaper.desktop}";
-      picture-uri-dark = "file://${wallpaper.desktop}";
+      picture-uri = "file://${wallpaper.default}";
+      picture-uri-dark = "file://${wallpaper.default}";
       picture-options = "zoom";
     };
 

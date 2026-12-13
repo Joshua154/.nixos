@@ -4,14 +4,10 @@
   settings,
   ...
 }: let
-  themes = import ./themes;
+  themes = import ./themes {wallpaperDir = "/home/${settings.user.name}/Pictures/wallpaper";};
   theme =
     themes.${settings.theme}
     or (throw "Unknown theme '${settings.theme}'. Available themes: ${lib.concatStringsSep ", " (builtins.attrNames themes)}");
-  wallpaper = {
-    inherit (theme.wallpapers) default lock;
-    desktop = theme.wallpapers.default;
-  };
 in {
   imports = [
     ./programs
@@ -19,7 +15,10 @@ in {
     ./windowManager
   ];
 
-  _module.args = {inherit theme wallpaper;};
+  _module.args = {
+    inherit theme;
+    wallpaper = theme.wallpapers;
+  };
 
   home = {
     username = settings.user.name;

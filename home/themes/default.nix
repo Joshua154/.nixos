@@ -1,9 +1,5 @@
-let
-  kurzgesagtWallpaperDirectory = builtins.path {
-    path = ../images/wallpaper/kurzgesagt-wallpapers;
-    name = "kurzgesagt-wallpapers";
-  };
-  kurzgesagtWallpaper = name: "${kurzgesagtWallpaperDirectory}/${name}";
+{wallpaperDir}: let
+  kurzgesagtWallpaper = name: "${wallpaperDir}/kurzgesagt-wallpapers/${name}";
 in {
   balcony = {
     displayName = "Balcony";
@@ -45,8 +41,8 @@ in {
       size = 22;
     };
     wallpapers = {
-      lock = ../images/wallpaper/nix-wallpaper-nineish-catppuccin-mocha-alt.png;
-      default = ../images/wallpaper/nix-wallpaper-nineish-catppuccin-mocha-alt.png;
+      lock = "${wallpaperDir}/nix-wallpaper-nineish-catppuccin-mocha-alt.png";
+      default = "${wallpaperDir}/nix-wallpaper-nineish-catppuccin-mocha-alt.png";
     };
     gnomeShellTheme = "Orchis-Purple-Dark-Compact";
     colors = {

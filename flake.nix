@@ -7,8 +7,6 @@
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    hyprland.url = "github:hyprwm/Hyprland";
-
     caelestia-shell = {
       url = "github:Joshua154/caelestia-shell/own/main";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -18,32 +16,34 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = {
     self,
     nixpkgs,
     home-manager,
-    lanzaboote,
     ...
   } @ inputs: let
     settings = import ./settings.nix;
     inherit (settings) system;
 
+    # Both hosts, Home Manager and the on-demand tools share a package set.
+    pkgs = import nixpkgs {
+      inherit system;
+      config.allowUnfree = true;
+    };
+
     mkHost = hostname: let
-      host = settings.hosts.${hostname};
-      username = settings.user.name;
+      args = {
+        inherit inputs settings hostname;
+        host = nixpkgs.lib.recursiveUpdate settings.defaults settings.hosts.${hostname};
+        username = settings.user.name;
+      };
     in
       nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs settings host username hostname system lanzaboote;
-        };
+        specialArgs = args;
         modules = [
+          {nixpkgs.pkgs = pkgs;}
           ./hosts/${hostname}
           ./modules
 
@@ -52,16 +52,16 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              extraSpecialArgs = {
-                inherit inputs settings host username hostname system;
-              };
-              users.${username}.imports = [./home];
+              extraSpecialArgs = args;
+              users.${args.username}.imports = [./home];
             };
           }
         ];
       };
   in {
-    formatter.${system} = nixpkgs.legacyPackages.${system}.alejandra;
+    formatter.${system} = pkgs.alejandra;
+
+    devShells.${system} = import ./environments.nix {inherit pkgs;};
 
     nixosConfigurations = nixpkgs.lib.genAttrs (builtins.attrNames settings.hosts) mkHost;
 

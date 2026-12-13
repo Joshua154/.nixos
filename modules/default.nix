@@ -1,5 +1,6 @@
 {
   host,
+  hostname,
   lib,
   ...
 }: let
@@ -19,5 +20,5 @@ in {
     ++ map (profile ./system) profiles.services;
 
   powerManagement.enable = lib.mkDefault true;
-  programs.nix-ld.enable = lib.mkDefault (host.nixLd or false);
+  networking.hostName = hostname;
 }

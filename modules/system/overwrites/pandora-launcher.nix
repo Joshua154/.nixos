@@ -2,7 +2,7 @@
   lib,
   pkgs,
 }: let
-  # Use the official binary while retaining nixpkgs' Java/Minecraft wrapper.
+  # Use the official binary while retaining the nixpkgs launcher wrapper.
   pandoraBinary = lib.makeOverridable (
     {msaClientID ? null}:
       assert lib.assertMsg (msaClientID == null) "The Pandora binary uses the upstream Microsoft client ID";
@@ -32,7 +32,6 @@
               dbus
               fontconfig
               libGL
-              vulkan-loader
               wayland
             ]
           );

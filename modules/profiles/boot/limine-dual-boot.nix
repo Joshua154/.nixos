@@ -11,7 +11,7 @@
     limine = {
       enable = true;
       maxGenerations = lib.mkDefault 3;
-      secureBoot.enable = host.secureBoot or false;
+      secureBoot.enable = host.secureBoot;
       extraConfig = "remember_last_entry: yes";
       extraEntries = ''
         /Windows

@@ -1,42 +1,25 @@
 {
-  lib,
+  host,
   settings,
   ...
 }: {
-  time.timeZone = settings.localization.timeZone;
-
-  i18n = {
-    defaultLocale = settings.localization.defaultLocale;
-    extraLocaleSettings = {
-      LC_MEASUREMENT = settings.localization.regionalLocale;
-      LC_MONETARY = settings.localization.regionalLocale;
-      LC_TIME = settings.localization.regionalLocale;
-    };
-  };
-
   nix = {
     gc = {
-      automatic = lib.mkDefault true;
-      dates = lib.mkDefault "weekly";
-      options = lib.mkDefault "--delete-older-than 7d";
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 7d";
+    };
+
+    # Deduplicate in a low-priority maintenance job, outside the build path.
+    optimise = {
+      automatic = true;
+      dates = ["Sun 04:00"];
     };
 
     settings = {
-      auto-optimise-store = true;
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      trusted-users = [
-        "root"
-        settings.user.name
-      ];
-    };
-  };
-
-  nixpkgs = {
-    config = {
-      allowUnfree = true;
+      inherit (host.build) max-jobs cores;
+      experimental-features = ["nix-command" "flakes"];
+      trusted-users = [settings.user.name];
     };
   };
 }

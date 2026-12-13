@@ -1,8 +1,10 @@
-{ pkgs, ... }:
-
 {
+  host,
+  pkgs,
+  ...
+}: {
   programs.nix-ld = {
-    enable = true;
+    enable = host.nixLd;
 
     libraries = with pkgs; [
       stdenv.cc.cc

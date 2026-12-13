@@ -1,12 +1,8 @@
 {pkgs, ...}: {
   home.packages = with pkgs; [
     gromit-mpx
-    kdePackages.kdenlive
     fastfetch
     nix-your-shell
-
-    exiftool
-    mediainfo
   ];
 
   programs = {

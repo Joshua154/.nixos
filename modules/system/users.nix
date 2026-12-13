@@ -9,16 +9,13 @@ in {
     defaultUserShell = pkgs.zsh;
 
     users.${name} = {
-      shell = pkgs.zsh;
       isNormalUser = true;
       description = fullName;
       extraGroups = [
-        "adbusers"
         "audio"
         "dialout"
         "docker"
         "kvm"
-        "libvirtd"
         "networkmanager"
         "video"
         "wheel"
